@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>AI Customer Support - Login</title>
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            font-family:Arial,sans-serif;
+
+            background:#f5f7fa;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            height:100vh;
+        }
+
+        .login-box{
+
+            width:400px;
+
+            background:white;
+
+            padding:30px;
+
+            border-radius:12px;
+
+            box-shadow:
+            0 4px 10px
+            rgba(0,0,0,0.1);
+        }
+
+        h1{
+
+            text-align:center;
+
+            margin-bottom:20px;
+
+            color:#2563eb;
+        }
+
+        p{
+
+            text-align:center;
+
+            margin-bottom:20px;
+
+            color:#666;
+        }
+
+        input{
+
+            width:100%;
+
+            padding:12px;
+
+            margin-bottom:15px;
+
+            border:1px solid #ccc;
+
+            border-radius:6px;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:12px;
+
+            border:none;
+
+            background:#2563eb;
+
+            color:white;
+
+            border-radius:6px;
+
+            cursor:pointer;
+        }
+
+        button:hover{
+
+            background:#1d4ed8;
+        }
+
+        .register-link{
+
+            text-align:center;
+
+            margin-top:15px;
+        }
+
+        .register-link a{
+
+            text-decoration:none;
+
+            color:#2563eb;
+        }
+
+        .error-message {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 6px;
+            border: 1px solid #fecaca;
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h1>AI Support Bot</h1>
+
+    <p>Customer Support Assistant</p>
+
+    {% if error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+
+        <input
+        type="email"
+        name="email"
+        placeholder="Enter Email"
+        required>
+
+        <input
+        type="password"
+        name="password"
+        placeholder="Enter Password"
+        required>
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <div class="register-link">
+
+        <p>
+            Don't have an account?
+        </p>
+
+        <a href="/register">
+            Create Account
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

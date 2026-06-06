@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Admin Dashboard</title>
+
+    <style>
+
+        body{
+            font-family:Arial, sans-serif;
+            margin:0;
+            background:#f4f4f4;
+            padding:20px;
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        .cards{
+            display:flex;
+            gap:20px;
+            flex-wrap:wrap;
+            margin-bottom:30px;
+        }
+
+        .card{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.2);
+            flex:1;
+            min-width:200px;
+            text-align:center;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            margin-bottom:30px;
+        }
+
+        table,
+        th,
+        td{
+            border:1px solid #ddd;
+        }
+
+        th,
+        td{
+            padding:12px;
+            text-align:left;
+        }
+
+        th{
+            background:#2563eb;
+            color:white;
+        }
+
+        .chat-box{
+            background:white;
+            padding:15px;
+            margin-bottom:10px;
+            border-radius:8px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .back-btn{
+            display:inline-block;
+            padding:10px 20px;
+            background:#2563eb;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+            margin-bottom:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<a href="/dashboard" class="back-btn">
+    ← Back to Chatbot
+</a>
+
+<h1>Admin Dashboard</h1>
+
+<div class="cards">
+
+    <div class="card">
+        <h2>{{ users }}</h2>
+        <p>Total Users</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ chats }}</h2>
+        <p>Total Chats</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ orders }}</h2>
+        <p>Total Orders</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ payments }}</h2>
+        <p>Total Payments</p>
+    </div>
+
+</div>
+
+<h2>Registered Users</h2>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+</tr>
+
+{% for user in user_list %}
+
+<tr>
+    <td>{{ user[0] }}</td>
+    <td>{{ user[1] }}</td>
+    <td>{{ user[2] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h2>Recent Chats</h2>
+
+{% for chat in recent_chats %}
+
+<div class="chat-box">
+
+    <p>
+        <b>User:</b>
+        {{ chat[0] }}
+    </p>
+
+    <p>
+        <b>Bot:</b>
+        {{ chat[1] }}
+    </p>
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>

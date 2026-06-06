@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Customer Support</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <div class="logo">
+            <h2>🤖 AI Support</h2>
+            <p>Customer Assistant</p>
+        </div>
+
+        <ul class="menu">
+
+            <li>🏠 Dashboard</li>
+
+            <li>💬 Chat History</li>
+
+            <li>📦 Orders</li>
+
+            <li>💳 Payments</li>
+
+            <li>🛠 Services</li>
+
+            <li>
+                <a href="/admin">
+                    📊 Admin Panel
+                </a>
+            </li>
+
+            <li>
+                <a href="/logout">
+                    🚪 Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Chat Area -->
+    <div class="chat-area">
+
+        <!-- Header -->
+        <div class="top-header">
+
+            <div>
+                <h2>
+                    Welcome back,
+                    {{ username }} 👋
+                </h2>
+
+                <p>
+                    AI Customer Support Assistant
+                </p>
+            </div>
+
+            <div>
+
+                <button onclick="toggleDarkMode()">
+                    🌙 Dark Mode
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Messages -->
+        <div class="messages" id="messages">
+
+            <div class="bot">
+                <span>
+                    Hello! I'm your AI Customer Support Assistant.
+                    How can I help you today?
+                </span>
+            </div>
+
+            {% for chat in chats %}
+
+            <div class="user">
+                <span>{{ chat[0] }}</span>
+            </div>
+
+            <div class="bot">
+                <span>{{ chat[1] }}</span>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Input -->
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="message"
+                placeholder="Type your message...">
+
+            <button onclick="sendMessage()">
+                ➤ Send
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+
+        <!-- Track Order -->
+        <div class="card">
+
+            <h3>📦 Track Order</h3>
+
+            <input
+                type="text"
+                id="order_id"
+                placeholder="Enter Order ID">
+
+            <button onclick="trackOrder()">
+                Track
+            </button>
+
+            <p id="order_result"></p>
+
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+
+            <h3>⚡ Quick Actions</h3>
+
+            <button class="quick-btn">
+                Order Status
+            </button>
+
+            <button class="quick-btn">
+                Payment Status
+            </button>
+
+            <button class="quick-btn">
+                Refund Status
+            </button>
+
+            <button class="quick-btn">
+                Contact Support
+            </button>
+
+        </div>
+
+        <!-- Rating -->
+        <div class="card">
+
+            <h3>⭐ Rate Support</h3>
+
+            <div class="rating">
+
+                <span>⭐</span>
+                <span>⭐</span>
+                <span>⭐</span>
+                <span>⭐</span>
+                <span>⭐</span>
+
+            </div>
+
+        </div>
+
+        <!-- Suggestions -->
+        <div class="card">
+
+            <h3>💡 Suggestions</h3>
+
+            <ul class="suggestions">
+
+                <li>Where is my order?</li>
+
+                <li>Payment failed</li>
+
+                <li>Refund status</li>
+
+                <li>Contact support</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
